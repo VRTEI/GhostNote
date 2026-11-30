@@ -1,0 +1,44 @@
+name: Build VST3
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check project layout
+        shell: pwsh
+        run: |
+          if (!(Test-Path "CMakeLists.txt")) { throw "CMakeLists.txt not found in repo root. Upload the CONTENTS of the folder, not the folder itself." }
+          if (!(Test-Path "Source/PluginProcessor.cpp")) { throw "Source folder is missing" }
+
+      - name: Configure
+        run: cmake -B build -A x64
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Package .vst3 (keep the folder name)
+        shell: pwsh
+        run: |
+          $src = "build/GhostNotes_artefacts/Release/VST3/GhostNotes.vst3"
+          if (!(Test-Path $src)) {
+            Get-ChildItem -Recurse build -Filter *.vst3 | Select-Object FullName
+            throw "GhostNotes.vst3 was not produced"
+          }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item -Recurse -Force $src "dist/GhostNotes.vst3"
+          Copy-Item README.md "dist/README.md"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GhostNotes-VST3-Windows
+          path: dist
+          if-no-files-found: error
