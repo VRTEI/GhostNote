@@ -22,38 +22,39 @@ struct ScalePreset
     std::string group, name, hint;
     std::vector<int> scale; // intervals from tonic
     std::vector<int> spice; // characteristic notes outside the scale
+    std::string slug;       // ASCII id, used for file names
 };
 
 inline const std::vector<ScalePreset>& presets()
 {
     static const std::vector<ScalePreset> p = {
-        { "Arabic", "Hijaz (Phrygian dominant)", "Classic Arabic colour: b2 and major 3rd, augmented 2nd between b2 and 3.", { 0, 1, 4, 5, 7, 8, 10 }, { 11, 3 } },
-        { "Arabic", "Hijaz Kar", "Hijaz with raised 7th (leading tone).", { 0, 1, 4, 5, 7, 8, 11 }, { 10 } },
-        { "Arabic", "Nahawand (harmonic minor)", "Minor with leading tone, romantic Arabic sound.", { 0, 2, 3, 5, 7, 8, 11 }, { 10, 9 } },
-        { "Arabic", "Kurd (Phrygian)", "Dark minor with b2.", { 0, 1, 3, 5, 7, 8, 10 }, { 11 } },
-        { "Arabic", "Bayati (12-TET approx.)", "Real Bayati uses a quarter-tone 2nd; here approximated with 12 notes.", { 0, 2, 3, 5, 7, 8, 10 }, { 1 } },
-        { "Arabic", "Rast (12-TET approx.)", "Real Rast uses quarter-tone 3rd and 7th; approximated with 12 notes.", { 0, 2, 4, 5, 7, 9, 11 }, { 3, 10 } },
-        { "Arabic", "Ajam (major)", "Major scale used in Arabic music.", { 0, 2, 4, 5, 7, 9, 11 }, { 10 } },
-        { "Armenian", "Folk minor (Dorian)", "Folk minor with raised 6th.", { 0, 2, 3, 5, 7, 9, 10 }, { 11, 8 } },
-        { "Armenian", "Harmonic minor", "Minor with leading tone.", { 0, 2, 3, 5, 7, 8, 11 }, { 10, 6 } },
-        { "Armenian", "Phrygian dominant", "Eastern colour with b2 and major 3rd.", { 0, 1, 4, 5, 7, 8, 10 }, { 3, 11, 9 } },
-        { "Armenian", "Dorian #4", "Minor with raised 4th, Balkan/Caucasus flavour.", { 0, 2, 3, 6, 7, 9, 10 }, { 11, 5 } },
-        { "Russian", "Natural minor (Aeolian)", "Classic Russian minor.", { 0, 2, 3, 5, 7, 8, 10 }, { 11 } },
-        { "Russian", "Folk Dorian", "Bright minor, typical for folk songs.", { 0, 2, 3, 5, 7, 9, 10 }, { 11 } },
-        { "Russian", "Gypsy minor (romance)", "Two augmented seconds, Russian romance / gypsy sound.", { 0, 2, 3, 6, 7, 8, 11 }, { 10 } },
-        { "Russian", "Major (folk)", "Major with optional Mixolydian b7.", { 0, 2, 4, 5, 7, 9, 11 }, { 10 } },
-        { "Pop / EDM", "Minor (Aeolian)", "Standard pop and EDM minor.", { 0, 2, 3, 5, 7, 8, 10 }, { 11 } },
-        { "Pop / EDM", "Major (Ionian)", "Standard major.", { 0, 2, 4, 5, 7, 9, 11 }, { 10 } },
-        { "Pop / EDM", "Trance minor (+b2)", "Minor with Phrygian b2 for tension.", { 0, 2, 3, 5, 7, 8, 10 }, { 1, 11 } },
-        { "Trap / Hip-hop", "Minor pentatonic + blue note", "Simple, hard to clash.", { 0, 3, 5, 7, 10 }, { 6, 2, 8 } },
-        { "Trap / Hip-hop", "Phrygian (dark)", "Dark minor with b2.", { 0, 1, 3, 5, 7, 8, 10 }, { 6, 11 } },
-        { "Trap / Hip-hop", "Harmonic minor (drill)", "Dark and tense with leading tone.", { 0, 2, 3, 5, 7, 8, 11 }, { 1, 6 } },
-        { "Jazz / Lo-fi / Soul", "Dorian", "Smooth minor.", { 0, 2, 3, 5, 7, 9, 10 }, { 6, 11 } },
-        { "Jazz / Lo-fi / Soul", "Lydian", "Dreamy major with #4.", { 0, 2, 4, 6, 7, 9, 11 }, { 5, 10 } },
-        { "Jazz / Lo-fi / Soul", "Blues scale", "Minor pentatonic with blue note.", { 0, 3, 5, 6, 7, 10 }, { 2, 4, 9 } },
-        { "World", "Flamenco (Phrygian dominant)", "Spanish Phrygian dominant.", { 0, 1, 4, 5, 7, 8, 10 }, { 3, 11 } },
-        { "World", "Bhairav (double harmonic)", "Indian double harmonic: two augmented seconds.", { 0, 1, 4, 5, 7, 8, 11 }, { 10 } },
-        { "World", "Japanese Hirajoshi", "Pentatonic Japanese scale.", { 0, 2, 3, 7, 8 }, { 5, 10 } },
+        { "Арабская", "Хиджаз (фригийский доминантовый)", "Главный арабский колорит: «восточный» полутон вверх от тоники и большая терция.", { 0, 1, 4, 5, 7, 8, 10 }, { 11, 3 }, "hijaz" },
+        { "Арабская", "Хиджаз-кяр", "Хиджаз с высокой седьмой ступенью: светлее и торжественнее.", { 0, 1, 4, 5, 7, 8, 11 }, { 10 }, "hijazkar" },
+        { "Арабская", "Нахаванд (гармонический минор)", "Минор с вводным тоном, романтичный арабский звук.", { 0, 2, 3, 5, 7, 8, 11 }, { 10, 9 }, "nahawand" },
+        { "Арабская", "Курд (фригийский)", "Тёмный минор с пониженной второй ступенью.", { 0, 1, 3, 5, 7, 8, 10 }, { 11 }, "kurd" },
+        { "Арабская", "Баяти (приближённо)", "Настоящий баяти использует четвертьтоны, здесь он приближён обычными нотами.", { 0, 2, 3, 5, 7, 8, 10 }, { 1 }, "bayati" },
+        { "Арабская", "Раст (приближённо)", "Настоящий раст использует четвертьтоны, здесь он приближён обычными нотами.", { 0, 2, 4, 5, 7, 9, 11 }, { 3, 10 }, "rast" },
+        { "Арабская", "Аджам (мажор)", "Обычный мажор в арабской музыке.", { 0, 2, 4, 5, 7, 9, 11 }, { 10 }, "ajam" },
+        { "Армянская", "Народный минор (дорийский)", "Минор с приподнятой шестой ступенью: мягкий народный оттенок.", { 0, 2, 3, 5, 7, 9, 10 }, { 11, 8 }, "arm_folk" },
+        { "Армянская", "Гармонический минор", "Минор с вводным тоном.", { 0, 2, 3, 5, 7, 8, 11 }, { 10, 6 }, "arm_harm" },
+        { "Армянская", "Фригийский доминантовый", "Восточный колорит: пониженная вторая ступень и большая терция.", { 0, 1, 4, 5, 7, 8, 10 }, { 3, 11, 9 }, "arm_phryg" },
+        { "Армянская", "Дорийский #4", "Минор с повышенной четвёртой ступенью: звучание Кавказа и Балкан.", { 0, 2, 3, 6, 7, 9, 10 }, { 11, 5 }, "arm_dorian4" },
+        { "Русская", "Натуральный минор", "Классический русский минор.", { 0, 2, 3, 5, 7, 8, 10 }, { 11 }, "ru_minor" },
+        { "Русская", "Народный дорийский", "Светлый минор, типичный для народных песен.", { 0, 2, 3, 5, 7, 9, 10 }, { 11 }, "ru_dorian" },
+        { "Русская", "Цыганский минор (романс)", "Две увеличенные секунды: цыганский романс.", { 0, 2, 3, 6, 7, 8, 11 }, { 10 }, "ru_gypsy" },
+        { "Русская", "Мажор (народный)", "Мажор, при желании с пониженной седьмой для народного оттенка.", { 0, 2, 4, 5, 7, 9, 11 }, { 10 }, "ru_major" },
+        { "Поп / EDM", "Минор (натуральный)", "Стандартный минор для попа и EDM.", { 0, 2, 3, 5, 7, 8, 10 }, { 11 }, "pop_minor" },
+        { "Поп / EDM", "Мажор", "Стандартный мажор.", { 0, 2, 4, 5, 7, 9, 11 }, { 10 }, "pop_major" },
+        { "Поп / EDM", "Транс-минор (с b2)", "Минор с фригийской второй ступенью для напряжения.", { 0, 2, 3, 5, 7, 8, 10 }, { 1, 11 }, "trance" },
+        { "Трэп / Хип-хоп", "Минорная пентатоника + блюзовая нота", "Простой лад, в котором трудно ошибиться.", { 0, 3, 5, 7, 10 }, { 6, 2, 8 }, "trap_pent" },
+        { "Трэп / Хип-хоп", "Фригийский (тёмный)", "Тёмный минор с пониженной второй ступенью.", { 0, 1, 3, 5, 7, 8, 10 }, { 6, 11 }, "trap_phryg" },
+        { "Трэп / Хип-хоп", "Гармонический минор (дрилл)", "Тёмный и напряжённый, с вводным тоном.", { 0, 2, 3, 5, 7, 8, 11 }, { 1, 6 }, "drill" },
+        { "Джаз / Лоу-фай / Соул", "Дорийский", "Мягкий минор.", { 0, 2, 3, 5, 7, 9, 10 }, { 6, 11 }, "dorian" },
+        { "Джаз / Лоу-фай / Соул", "Лидийский", "Мечтательный мажор с повышенной четвёртой.", { 0, 2, 4, 6, 7, 9, 11 }, { 5, 10 }, "lydian" },
+        { "Джаз / Лоу-фай / Соул", "Блюзовая гамма", "Пентатоника с блюзовой нотой.", { 0, 3, 5, 6, 7, 10 }, { 2, 4, 9 }, "blues" },
+        { "Мировая", "Фламенко (фригийский доминантовый)", "Испанский колорит.", { 0, 1, 4, 5, 7, 8, 10 }, { 3, 11 }, "flamenco" },
+        { "Мировая", "Бхайрав (двойной гармонический)", "Индийский лад с двумя увеличенными секундами.", { 0, 1, 4, 5, 7, 8, 11 }, { 10 }, "bhairav" },
+        { "Мировая", "Японская хирадзёси", "Японская пентатоника.", { 0, 2, 3, 7, 8 }, { 5, 10 }, "hirajoshi" },
     };
     return p;
 }
@@ -208,7 +209,7 @@ inline std::vector<Chord> parseProgression (const std::string& text, double defa
     double pos = 0.0;
     for (const auto& tok : tokens)
     {
-        if (out.size() >= 256) { warnings.push_back ("Too many chords: only the first 256 are used"); break; }
+        if (out.size() >= 256) { warnings.push_back ("Слишком много аккордов: используются первые 256"); break; }
         if (tok.find_first_not_of ("-:>.\\") == std::string::npos) continue; // separators
 
         const auto colon = tok.find (':');
@@ -229,7 +230,7 @@ inline std::vector<Chord> parseProgression (const std::string& text, double defa
                 }
                 std::string unit (end);
                 for (auto& c : unit) c = (char) std::tolower ((unsigned char) c);
-                if (unit.rfind ("bar", 0) == 0) v *= 4.0;
+                if (unit.rfind ("bar", 0) == 0 || unit.rfind ("\xD1\x82\xD0\xB0\xD0\xBA\xD1\x82", 0) == 0) v *= 4.0; // "bar" or "такт"
                 if (v > 0.0) len = std::min (v, 64.0);
             }
         }
@@ -237,7 +238,7 @@ inline std::vector<Chord> parseProgression (const std::string& text, double defa
         Chord ch;
         if (! parseChordSymbol (name, ch))
         {
-            warnings.push_back ("Cannot read: " + tok);
+            warnings.push_back ("Не удалось прочитать: " + tok);
             continue;
         }
         ch.startBeat = pos;
@@ -451,7 +452,7 @@ inline std::vector<uint8_t> buildMidiFile (const std::vector<GhostNote>& notes, 
         return f;
     }
 
-    static const char* names[3] = { "Ghost - Strong (chord tones)", "Ghost - Colour (safe scale notes)", "Ghost - Spice (tension)" };
+    static const char* names[3] = { "GHOST 1 Strong", "GHOST 2 Colour", "GHOST 3 Spice" };
     std::vector<int> used;
     for (int tier = 0; tier < 3; ++tier)
         for (const auto& n : notes) if (n.tier == tier) { used.push_back (tier); break; }
